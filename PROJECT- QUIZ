@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizify - Test Your Knowledge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #111126;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 9%;
+}
+
+.logo, footer h2 {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.logo span, footer span {
+    color: #a78bfa;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #c4c3d8;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+.hero {
+    min-height: 550px;
+    padding: 80px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #171735, #292052);
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.tag {
+    color: #a78bfa;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.description {
+    color: #b8b8d0;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.start-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #8b5cf6, #6366f1);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #8b5cf655;
+}
+
+.hero-image {
+    width: 320px;
+    height: 300px;
+    border: 1px solid #ffffff25;
+    border-radius: 25px;
+    background: #ffffff0d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 15px 40px #00000035;
+}
+
+.circle {
+    height: 85px;
+    width: 85px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero-image h2 {
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.hero-image p {
+    font-size: 12px;
+    color: #b8b8d0;
+    margin-top: 12px;
+}
+
+.quiz-section {
+    padding: 80px 9%;
+    text-align: center;
+}
+
+.quiz-section h2,
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.quiz-card {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 35px;
+    background: #ffffff0c;
+    border: 1px solid #ffffff20;
+    border-radius: 20px;
+    text-align: left;
+    box-shadow: 0 15px 40px #00000025;
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.quiz-card h3 {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #ffffff0b;
+    border: 1px solid #ffffff20;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #d4d3e5;
+    font-size: 13px;
+}
+
+.option:hover {
+    background: #8b5cf625;
+    border-color: #a78bfa;
+}
+
+.option input {
+    accent-color: #a78bfa;
+    cursor: pointer;
+}
+
+.note {
+    color: #8887a6;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+.second-card {
+    margin-top: 35px;
+}
+
+.about {
+    padding: 75px 9%;
+    text-align: center;
+    background: #191932;
+}
+
+.about h2 {
+    margin-bottom: 20px;
+}
+
+.about p:last-child {
+    max-width: 600px;
+    margin: auto;
+    color: #b8b8d0;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+}
+
+footer p {
+    color: #8887a6;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 6%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .quiz-section {
+        padding: 60px 5%;
+    }
+
+    .quiz-card {
+        padding: 25px 18px;
+    }
+
+    .about {
+        padding: 60px 6%;
+    }
+}
+</style>
+
+<body>
+
+    <header>
+        <h2 class="logo">Quiz<span>ify.</span></h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#quiz">Start Quiz</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <p class="tag">LEARN • PLAY • GROW</p>
+
+            <h1>Challenge Your<br>
+                <span>Knowledge.</span>
+            </h1>
+
+            <p class="description">
+                Test your knowledge, explore new topics
+                and discover how much you know.
+            </p>
+
+            <a href="#quiz" class="start-btn">Start Quiz →</a>
+        </div>
+
+        <div class="hero-image">
+            <div class="circle">
+                <span>✦</span>
+            </div>
+            <h2>Think Smart.<br>Learn Better.</h2>
+            <p>Your journey to knowledge starts here.</p>
+        </div>
+
+    </section>
+
+    <section class="quiz-section" id="quiz">
+
+        <p class="tag">LET'S TEST YOUR SKILLS</p>
+        <h2>Quick Knowledge Quiz</h2>
+
+        <div class="quiz-card">
+
+            <div class="question-header">
+                <span>QUESTION 01</span>
+                <span>HTML BASICS</span>
+            </div>
+
+            <h3>Which language is used to structure a web page?</h3>
+
+            <form>
+
+                <label class="option">
+                    <input type="radio" name="q1">
+                    <span>Python</span>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q1">
+                    <span>HTML</span>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q1">
+                    <span>Java</span>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q1">
+                    <span>C++</span>
+                </label>
+
+            </form>
+
+            <p class="note">
+                Select your answer to continue learning.
+            </p>
+
+        </div>
+
+        <div class="quiz-card second-card">
+
+            <div class="question-header">
+                <span>QUESTION 02</span>
+                <span>CSS BASICS</span>
+            </div>
+
+            <h3>Which CSS property changes the text color?</h3>
+
+            <form>
+
+                <label class="option">
+                    <input type="radio" name="q2">
+                    <span>font-size</span>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q2">
+                    <span>background</span>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q2">
+                    <span>color</span>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="q2">
+                    <span>margin</span>
+                </label>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <section class="about" id="about">
+        <p class="tag">ABOUT QUIZIFY</p>
+        <h2>Learning Made Interesting.</h2>
+        <p>
+            Quizify is a simple and modern quiz platform
+            designed to make learning enjoyable.
+            Explore questions, test your knowledge
+            and improve your skills every day.
+        </p>
+    </section>
+
+    <footer>
+        <h2>Quiz<span>ify.</span></h2>
+        <p>© 2026 Quizify. Made with curiosity.</p>
+    </footer>
+
+</body>
+</html>
