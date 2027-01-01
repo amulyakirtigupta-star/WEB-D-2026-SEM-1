@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flexbox Card Layout</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: white;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: navy;
+        }
+
+        .container {
+            border: 3px solid black;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            background-color: lightblue;
+            color: navy;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid navy;
+            border-radius: 10px;
+            box-sizing: border-box;
+            flex: 0 0 calc((100% - 30px) / 3);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Flexbox Card Layout</h2>
+
+        <div class="card-grid">
+
+            <div class="card">Card 1</div>
+            <div class="card">Card 2</div>
+            <div class="card">Card 3</div>
+            <div class="card">Card 4</div>
+            <div class="card">Card 5</div>
+            <div class="card">Card 6</div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
